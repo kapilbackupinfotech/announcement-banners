@@ -1,0 +1,140 @@
+.hbp-banner-wrapper {
+    position: relative;
+    width: 95%;
+    margin: 20px auto;
+    /* max-width: 1200px; - This will be set dynamically via inline style */
+    z-index: 99999;
+    text-align: center;
+    overflow: hidden;
+    border-radius: 24px; /* Matches ppp.jpg card look */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    padding: 40px 20px;
+    transition: all 0.3s ease;
+    background-color: #fcfcfc; /* Explicit background for the card content area */
+    background-origin: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 250px; /* Ensures the image has space to show if content is short */
+}
+
+.hbp-logos-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.hbp-banner-logo {
+    max-width: 60px;
+    height: auto;
+    object-fit: contain;
+}
+
+.hbp-side-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    opacity: 0.7;
+    color: inherit;
+}
+
+.hbp-banner-heading {
+    font-family: serif; /* Mimics ppp.jpg italic serif style */
+    font-style: italic;
+    font-size: clamp(24px, 5vw, 32px);
+    margin: 15px 0 10px;
+    font-weight: 500;
+}
+
+.hbp-banner-description {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 700px;
+    margin: 0 auto 25px;
+    opacity: 0.9;
+}
+
+.hbp-close {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    z-index: 100;
+    border: 0;
+    background: transparent !important;
+    color: #333 !important;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    box-shadow: none;
+}
+
+.hbp-close:hover {
+    opacity: 1;
+}
+
+.hbp-buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.hbp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    /* Use CSS variables set from PHP, with fallbacks */
+    background-color: var(--hbp-btn-bg, #fff);
+    color: var(--hbp-btn-clr, #000) !important;
+    border: 1px solid var(--hbp-btn-bg, #000);
+    padding: 12px 32px;
+    border-radius: 50px; /* Pill shape from ppp.jpg */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.hbp-button:hover {
+    transform: translateY(-2px);
+    /* Use hover variables, with fallbacks to the normal state or default colors */
+    background-color: var(--hbp-btn-hover-bg, var(--hbp-btn-bg, #000));
+    color: var(--hbp-btn-hover-clr, var(--hbp-btn-clr, #fff));
+    border-color: var(--hbp-btn-hover-bg, var(--hbp-btn-bg, #000));
+}
+
+.hbp-button-icon {
+    /* The <i> tag will be styled by Font Awesome's CSS */
+    line-height: 1; /* Helps with vertical alignment */
+}
+.hbp-button-icon i {
+    font-family: 'Font Awesome 6 Free' !important;
+}
+
+@media (max-width: 767px) {
+    .hbp-button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    .hbp-buttons-container{
+        gap: 6px;
+    }
+    .hbp-logos-container {
+    margin-bottom: 0;
+    }
+    .hbp-banner-description {
+    margin: 0 auto;
+    }
+
+}
